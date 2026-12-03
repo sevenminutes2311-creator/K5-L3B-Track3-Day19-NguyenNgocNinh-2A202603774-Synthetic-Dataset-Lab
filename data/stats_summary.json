@@ -1,0 +1,99 @@
+{
+  "raw_file": "data\\raw_runs.jsonl",
+  "models": [
+    "Qwen/Qwen2.5-0.5B-Instruct"
+  ],
+  "temperatures": [
+    0.8
+  ],
+  "seed_range": [
+    0,
+    29
+  ],
+  "num_tasks": 30,
+  "rollouts_per_task": 5.0,
+  "total_rollouts": 150,
+  "v1_pass_rollouts": 15,
+  "v2_pass_rollouts": 12,
+  "v1_false_pass_caught_by_v2_count": 3,
+  "v1_false_pass_examples": [
+    {
+      "run_id": "HS-0001-r02",
+      "seed": 1,
+      "target_key": "gia_tri_hien_hanh",
+      "raw_output": "{\n  \"literal\": \"1.480.000.000\",\n  \"evidence_id\": \"D01-E02\"\n}",
+      "v2_reason": "FAIL_LITERAL_NOT_IN_EVIDENCE",
+      "gold_evidence_id": "D01-E03",
+      "expected_value": 1480000000
+    },
+    {
+      "run_id": "HS-0001-r03",
+      "seed": 1,
+      "target_key": "gia_tri_hien_hanh",
+      "raw_output": "{\"literal\": \"1.480.000.000 đồng\", \"evidence_id\": \"D01-E02\"}",
+      "v2_reason": "FAIL_LITERAL_NOT_IN_EVIDENCE",
+      "gold_evidence_id": "D01-E03",
+      "expected_value": 1480000000
+    },
+    {
+      "run_id": "HS-0021-r01",
+      "seed": 21,
+      "target_key": "gia_tri_hien_hanh",
+      "raw_output": "{\"literal\": \"720.000.000 VND\", \"evidence_id\": \"D01-E02\"}",
+      "v2_reason": "FAIL_LITERAL_NOT_IN_EVIDENCE",
+      "gold_evidence_id": "D01-E03",
+      "expected_value": 720000000
+    }
+  ],
+  "pass_rate_v2": 0.08,
+  "duplicate_pass_dropped": 3,
+  "kept_sft_unique_samples": 9,
+  "rejected_rollouts": 138,
+  "dpo_pairs_count": 8,
+  "tasks_at_least_one_pass": 8,
+  "tasks_both_pass_and_fail": 8,
+  "tasks_all_pass": 0,
+  "tasks_all_fail": 22,
+  "empirical_mixed_task_ratio": 0.2667,
+  "theoretical_mixed_task_ratio_uniform_p": 0.3409,
+  "per_field_accuracy": {
+    "so_hop_dong": {
+      "passed": 0,
+      "total": 30,
+      "rate": 0.0
+    },
+    "gia_tri_hien_hanh": {
+      "passed": 4,
+      "total": 30,
+      "rate": 0.1333
+    },
+    "thoi_han_hop_dong_thang": {
+      "passed": 6,
+      "total": 30,
+      "rate": 0.2
+    },
+    "ngay_het_han_ghi_ro": {
+      "passed": 0,
+      "total": 30,
+      "rate": 0.0
+    },
+    "muc_phat_vi_pham_pct": {
+      "passed": 2,
+      "total": 30,
+      "rate": 0.0667
+    }
+  },
+  "failure_reasons": {
+    "FAIL_NON_BINDING_DOC_ROLE_OTHER": 50,
+    "FAIL_INVALID_EVIDENCE_ID": 19,
+    "FAIL_LITERAL_NOT_IN_EVIDENCE": 19,
+    "FAIL_INFERRED_WHEN_NULL": 15,
+    "FAIL_SCOPE_STALE_OR_DISTRACTOR": 13,
+    "FAIL_UNEXPECTED_NULL": 12,
+    "FAIL_EMPTY_LITERAL": 3,
+    "FAIL_NO_JSON_OBJECT": 3,
+    "FAIL_DTYPE_PARSE": 2,
+    "FAIL_WRONG_VALUE": 1,
+    "FAIL_SCHEMA_KEYS": 1
+  }
+}

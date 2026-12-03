@@ -1,0 +1,5 @@
+# Core environment, verifier, red-team, and stats scripts use ONLY Python 3.11+ standard library.
+# Optional dependencies below are only needed to run local HuggingFace rollouts (`src/generate.py --backend hf`):
+torch>=2.2.0
+transformers>=4.45.0
+huggingface_hub>=0.24.0
